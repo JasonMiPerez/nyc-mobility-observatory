@@ -1,0 +1,55 @@
+{
+  "snapshot_id": "20261030T191130-202b1964-f6a3f2",
+  "source_manifest_sha256": "2f7f5b0562e14737d5f00bb5d6e57b026c9fa0d385fbed16b88b27ecb1c242e0",
+  "data_kind": "real",
+  "json_bytes": 17487984,
+  "files": {
+    "data/summary.json": {
+      "bytes": 9098318,
+      "sha256": "a9078a782d6d423f1e537acf53e5d420f4a21142ba1cd0913bcf36c298af60ba"
+    },
+    "data/patterns.json": {
+      "bytes": 912604,
+      "sha256": "d339133ca00f2e42a414e330faf2909c58c3375cca02c8bbc771a18110654655"
+    },
+    "data/od.json": {
+      "bytes": 4077788,
+      "sha256": "ffccdb00e23593a4223d7c90e1366bbc9792f967f40c13134e2aaba188dd2ab7"
+    },
+    "data/anomalies.json": {
+      "bytes": 1038461,
+      "sha256": "82d34df33e2f6dac7cad4c9096343f9bc6225aaf3c015c76e83f77f019175354"
+    },
+    "data/duration-anomalies.json": {
+      "bytes": 1158616,
+      "sha256": "70b72a6eb3a4f963d333b20a87d84c7683f9d247ff6834d6b51f642770040d20"
+    },
+    "data/graph.json": {
+      "bytes": 66358,
+      "sha256": "f7a8c3de0fa5e82b52896264cb69a4bc88bdd27d11cdc14f6a447e6faa78cff9"
+    },
+    "data/performance.json": {
+      "bytes": 109843,
+      "sha256": "eae12dd9b8bcabb3715da29ae53c6138e3ae623a5531eaa78a9e395ac52da6fd"
+    },
+    "data/pipeline-performance.json": {
+      "bytes": 421001,
+      "sha256": "f77911baaae904d13303f31b1cb03d499d2a6e2edc2ba4964ba85299afd6a48a"
+    },
+    "data/methods.json": {
+      "bytes": 22026,
+      "sha256": "4e5a451fc54ed180b07778952327b1bea3e77b1ce7fb8420e66a12daa45bf223"
+    },
+    "data/zones.geojson": {
+      "bytes": 582969,
+      "sha256": "0cdfe278c0b0cbd50b1ed7b4fb64361c477c5629db40b8377a629fb2986c965c"
+    }
+  },
+  "limits": {
+    "zone_days": 400000,
+    "json_bytes": 50000000,
+    "sample_points": 5000,
+    "alert_hours": 100,
+    "incidents": 200
+  }
+}
