@@ -34,7 +34,7 @@ assigning an explanation.
 
 - **Jason Perez:** CPU and GPU data pipelines, benchmark comparisons, and validation.
 - **Airi Weng:** original standalone app and pitch designs in [airipitch_frontend](airipitch_frontend/).
-- **Pablo Lara:** revised standalone app and pitch pages in [pablopitch_frontend](pablopitch_frontend/), integrated in [pull request #1](https://github.com/JasonMiPerez/nyc-gpu-mobility/pull/1).
+- **Pablo Lara:** revised standalone app and pitch pages in [pablopitch_frontend](pablopitch_frontend/), integrated in [pull request #1](https://github.com/JasonMiPerez/nyc-mobility-observatory/pull/1).
 
 The standalone frontend materials are included alongside the Python application.
 The public website serves a compact interactive snapshot; the full Python app
@@ -46,8 +46,8 @@ Use Python 3.11 or newer; the tested Mac environment uses Python 3.13.
 No NYC data download or NVIDIA GPU is needed for this demo.
 
 ```bash
-git clone https://github.com/JasonMiPerez/nyc-gpu-mobility.git
-cd nyc-gpu-mobility
+git clone https://github.com/JasonMiPerez/nyc-mobility-observatory.git
+cd nyc-mobility-observatory
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[dev]'
