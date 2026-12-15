@@ -1,71 +1,87 @@
 # NYC Mobility Observatory
 
-A working system for exploring recorded NYC yellow taxi activity and comparing
-CPU, GPU-library, and custom CUDA computation. The website reads validated saved
-results; large downloads, training, and GPU jobs run separately.
+[Explore the live dashboard](https://nyc-mobility-observatory-jp.briny-fern-5873.chatgpt.site/) | [Read the benchmark](docs/native-pipeline-results.md) | [Inspect the CUDA kernel](src/mobility/backends/kernels/fused_trip_features.cu)
 
-The study covers January–June 2024: **20,332,093 official TLC source records**.
-The implementation includes trip clustering, separate pickup-count and mean-duration
-anomaly detectors, weighted PageRank, Louvain communities, and CPU/GPU performance
-experiments. Counts describe recorded taxi trips, not all NYC travel or unmet demand.
-Statistical alerts remain unreviewed until someone checks their explanation.
+How much time can a GPU save when a workload includes reading trip files,
+preparing data, fitting models, and saving results?
 
-Native experiment `native-pipeline-484be339070f` passed all **24 trials**:
-18 measured runs and six discarded warmups, on the same server with four CPU
-threads. These are full local raw-file processing times through model analysis
-and saved outputs; downloads, independent CPU reference checks and website
-publication are outside the timer.
+This team project explores New York City yellow taxi activity from January
+through June 2024 and compares CPU and GPU pipelines on the same inputs.
+The dashboard shows historical trips, unusually busy hours, and connections
+between taxi zones. It reads validated saved results; downloads, training,
+and GPU jobs run separately.
 
-| Source months | CPU median seconds | GPU median seconds | CPU/GPU ratio |
-|---|---:|---:|---:|
-| January | 47.829 | 7.287 | 6.564× |
-| January–March | 148.470 | 17.564 | 8.453× |
-| January–June | 309.137 | 36.499 | **8.470×** |
+| Six months of data | Result |
+| --- | ---: |
+| Official TLC source records | 20,332,093 |
+| Median CPU runtime | 309.137 s |
+| Median GPU runtime | 36.499 s |
+| CPU/GPU runtime ratio | **8.47x** |
 
-The retained six-month GPU run `20261030T191130-202b1964` selected **eight clusters**
-using April calibration and predicts **20,230,079 eligible trips**. Its model
-`kmeans-336273a6b0eac929` has a silhouette of **0.283492** on 2,000 May–June trips.
-It also produces **550 duration alert hours**, merged into **374 unreviewed
-candidate incidents**, and executes cuGraph PageRank/Louvain on **263 mapped zones**.
-It was selected as the first measured six-month GPU repetition, independently of
-runtime. Matched inputs do not guarantee identical fitted clusters or equal quality;
-the performance view includes each measured trial's model diagnostics.
+These medians cover three measured trials per backend on the same server with
+four CPU threads. Timing starts with local raw files and ends with saved results.
+Downloads, independent CPU reference checks, and website publication are excluded.
+This is a historical taxi-analysis benchmark; it does not measure passenger wait
+times or a live fleet-redistribution system.
 
-The default `processing.execution_mode: native` has separate CPU and GPU
-implementations. GPU bulk work now includes raw normalization, eligibility,
-numeric sampling, training-only feature scaling and both anomaly detectors,
-alongside cuDF aggregation, cuML clustering and cuGraph analysis. The CPU path
-uses CPU libraries throughout. All nine measured CPU trials recorded enforced
-CUDA import guards, no imported CUDA libraries and zero sampled process GPU memory.
+**Try it in the browser.** Open the dashboard and choose **CPU & GPU performance**
+to compare one, three, and six months of data. On **Overview**, narrow the date
+range or select a taxi zone. Recorded pickups describe trips that took place;
+they do not measure unmet demand. Statistical alerts require review before
+assigning an explanation.
 
-See the [native scaling report](docs/native-pipeline-results.md),
-[release results](docs/release-results.md) and [proposal audit](docs/proposal-coverage.md)
-for scope and limitations. Verification: **187 local tests passed**, 28 GPU tests
-were skipped on the Mac, and **27 actual server native checks passed**, in addition
-to the 24 pipeline trials. Computation and deployment are separate steps.
-The historical hybrid experiment's **1.025×** six-month ratio remains in its
-[original report](docs/pipeline-scaling-results.md). It used a different execution
-and sampling policy; its six-cluster fit and timings are not the native results.
+## Contributions
 
-Public website: [NYC Mobility Observatory](https://nyc-mobility-observatory-jp.briny-fern-5873.chatgpt.site).
-It serves a compact interactive snapshot. The full Python app below supports
-additional hourly and date-specific origin–destination queries.
+- **Jason Perez:** CPU and GPU data pipelines, benchmark comparisons, and validation.
+- **Airi Weng:** original standalone app and pitch designs in [airipitch_frontend](airipitch_frontend/).
+- **Pablo Lara:** revised standalone app and pitch pages in [pablopitch_frontend](pablopitch_frontend/), integrated in [pull request #1](https://github.com/JasonMiPerez/nyc-gpu-mobility/pull/1).
 
-## Get the source
+The standalone frontend materials are included alongside the Python application.
+The public website serves a compact interactive snapshot; the full Python app
+supports additional hourly and date-specific origin-destination queries.
 
-Clone the repository, then follow the CPU installation instructions below:
+## Quick start: synthetic CPU demo
+
+Use Python 3.11 or newer; the tested Mac environment uses Python 3.13.
+No NYC data download or NVIDIA GPU is needed for this demo.
 
 ```bash
 git clone https://github.com/JasonMiPerez/nyc-gpu-mobility.git
 cd nyc-gpu-mobility
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[dev]'
+mobility doctor
+mobility demo
+mobility dashboard
 ```
+
+The demo prints `Synthetic demonstration:` followed by the saved snapshot path.
+Open **http://127.0.0.1:8050** to explore the explicitly labeled **synthetic**
+fixture. Stop the server with Control-C.
+
+The fixture uses a separate workspace. Running it changes the active local
+dashboard snapshot; existing real snapshots remain available and can be selected
+with `mobility dashboard --snapshot PATH`.
 
 The repository includes the application, CUDA sources, tests, configuration,
 environment records, and project documentation. Raw trip data, generated analysis
 artifacts, installed environments, and generated website bundles are excluded
-from Git. A fresh checkout needs either the synthetic demo or a real-data pipeline
-run before it can serve a local dashboard. The public website above is already
-available without installing anything.
+from Git. A fresh checkout needs the demo above or a real-data pipeline run
+before serving a local dashboard.
+
+To run the tests:
+
+```bash
+python -m pytest -q
+```
+
+`environments/cpu-macos-py313.lock.txt` records the exact tested Mac environment,
+including development/browser tools. To recreate that Mac/Python 3.13 environment,
+install the lock file with
+`python -m pip install -r environments/cpu-macos-py313.lock.txt`, then install this
+project with `python -m pip install --no-deps -e .`.
+The GPU environment is separate; follow [GPU setup](docs/gpu.md).
 
 ## Open a prepared local dashboard
 
@@ -86,35 +102,48 @@ alerts; graph results add PageRank and categorical community maps. The performan
 page separates stage timings from full raw-file pipeline trials. Older snapshots
 explicitly identify results they do not contain.
 
-## Install on another CPU computer
+## Measured pipeline results
 
-Use Python 3.11 or newer; the local build was tested with Python 3.13.
+The implementation includes trip clustering, separate pickup-count and
+mean-duration anomaly detectors, weighted PageRank, Louvain communities, and
+CPU/GPU performance experiments.
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -e '.[dev]'
-mobility doctor
-python -m pytest -q
-```
+Native experiment `native-pipeline-484be339070f` passed all **24 trials**:
+18 measured runs and six discarded warmups, on the same server with four CPU
+threads. These are full local raw-file processing times through model analysis
+and saved outputs; downloads, independent CPU reference checks and website
+publication are outside the timer.
 
-`environments/cpu-macos-py313.lock.txt` records the exact tested Mac environment,
-including development/browser tools. The GPU environment is separate; follow
-[docs/gpu.md](docs/gpu.md) rather than installing arbitrary CUDA packages.
-To recreate that exact Mac/Python 3.13 environment, install the lock file with
-`python -m pip install -r environments/cpu-macos-py313.lock.txt`, then install this
-project with `python -m pip install --no-deps -e .`.
+| Source months | CPU median seconds | GPU median seconds | CPU/GPU ratio |
+|---|---:|---:|---:|
+| January | 47.829 | 7.287 | 6.564x |
+| January-March | 148.470 | 17.564 | 8.453x |
+| January-June | 309.137 | 36.499 | **8.470x** |
 
-An offline fixture checks the full application without downloading NYC records:
+The retained six-month GPU run `20261030T191130-202b1964` selected **eight clusters**
+using April calibration and predicts **20,230,079 eligible trips**. Its model
+`kmeans-336273a6b0eac929` has a silhouette of **0.283492** on 2,000 May-June trips.
+It also produces **550 duration alert hours**, merged into **374 unreviewed
+candidate incidents**, and executes cuGraph PageRank/Louvain on **263 mapped zones**.
+It was selected as the first measured six-month GPU repetition, independently of
+runtime. Matched inputs do not guarantee identical fitted clusters or equal quality;
+the performance view includes each measured trial's model diagnostics.
 
-```bash
-mobility demo
-mobility dashboard
-```
+The default `processing.execution_mode: native` has separate CPU and GPU
+implementations. GPU bulk work now includes raw normalization, eligibility,
+numeric sampling, training-only feature scaling and both anomaly detectors,
+alongside cuDF aggregation, cuML clustering and cuGraph analysis. The CPU path
+uses CPU libraries throughout. All nine measured CPU trials recorded enforced
+CUDA import guards, no imported CUDA libraries and zero sampled process GPU memory.
 
-The fixture is prominently labeled **synthetic** and uses a separate workspace.
-Running it changes the active local dashboard snapshot; existing real snapshots
-remain available and can be selected with `dashboard --snapshot PATH`.
+See the [native scaling report](docs/native-pipeline-results.md),
+[release results](docs/release-results.md) and [proposal audit](docs/proposal-coverage.md)
+for scope and limitations. Recorded release verification: **187 local tests passed**, 28 GPU tests
+were skipped on the Mac, and **27 actual server native checks passed**, in addition
+to the 24 pipeline trials. Computation and deployment are separate steps.
+The historical hybrid experiment's **1.025x** six-month ratio remains in its
+[original report](docs/pipeline-scaling-results.md). It used a different execution
+and sampling policy; its six-cluster fit and timings are not the native results.
 
 ## Reproduce the real study
 
@@ -163,7 +192,7 @@ python scripts/benchmark_pipeline_scaling.py \
 The output directory must be new. Each trial uses a fresh process and records
 its source identities, configuration, elapsed time, validation and resource samples.
 Only completed, matching, correctness-validated measured trials support a ratio.
-January and January–March lack the configured later evaluation periods; the
+January and January-March lack the configured later evaluation periods; the
 six-month case adds held-out evaluation work as well as more rows. See
 [extended methods](docs/extended-methods.md) for the exact timing and memory scopes,
 and the [native scaling report](docs/native-pipeline-results.md) for all
@@ -230,4 +259,3 @@ are sampled observations, not exact peaks; short spikes can be missed and RSS ca
 count shared pages more than once. The public static snapshot
 offers a smaller, labeled filter set; the full Dash app supports detailed
 hourly queries without sending raw trip tables to visitors.
-# airityV2
