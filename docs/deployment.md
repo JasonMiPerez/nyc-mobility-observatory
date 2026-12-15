@@ -59,3 +59,7 @@ Keep at least the latest verified snapshot, source manifest, environment locks,
 model metadata, and raw benchmark trials. Raw source files can be reacquired
 only if their frozen checksum still matches. Never delete the only archived
 copy of final experiment evidence.
+
+## Current public hosting
+
+The reviewed static snapshot is published with GitHub Pages from `site/`. See [the Pages deployment and snapshot provenance](github-pages.md).

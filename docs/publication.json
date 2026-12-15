@@ -1,11 +1,22 @@
 {
-  "project_id": "appgprj_6ae4df4752cc8191b35c5468eab4eb6b",
-  "version_id": "appgprj_6ae4df4752cc8191b35c5468eab4eb6b~appgver_a309acae941c81919edbc1132eb992eb",
-  "version_number": 4,
-  "deployment_id": "appgdep_6ae529b9003881918ac5d49377cc8879",
+  "hosting_provider": "github_pages",
   "status": "succeeded",
   "access": "public",
-  "url": "https://nyc-mobility-observatory-jp.briny-fern-5873.chatgpt.site",
-  "source_commit": "2e200f08c0b49a2e5b9ce6e2ca452b45cb9cd906",
-  "snapshot_id": "20261030T191130-202b1964-f6a3f2"
+  "url": "https://jasonmiperez.github.io/nyc-mobility-observatory/",
+  "source_commit": "1d9279864ef7ecb75e694757edc55ffe6c1373d9",
+  "source_directory": "site",
+  "workflow": ".github/workflows/pages.yml",
+  "deployment_run_id": 49666686850,
+  "snapshot_id": "20261030T191130-202b1964-f6a3f2",
+  "previous_hosting": {
+    "project_id": "appgprj_6ae4df4752cc8191b35c5468eab4eb6b",
+    "version_id": "appgprj_6ae4df4752cc8191b35c5468eab4eb6b~appgver_a309acae941c81919edbc1132eb992eb",
+    "version_number": 4,
+    "deployment_id": "appgdep_6ae529b9003881918ac5d49377cc8879",
+    "status": "succeeded",
+    "access": "public",
+    "url": "https://nyc-mobility-observatory-jp.briny-fern-5873.chatgpt.site",
+    "source_commit": "2e200f08c0b49a2e5b9ce6e2ca452b45cb9cd906",
+    "snapshot_id": "20261030T191130-202b1964-f6a3f2"
+  }
 }

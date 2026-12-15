@@ -1,6 +1,6 @@
 # NYC Mobility Observatory
 
-[Explore the live dashboard](https://nyc-mobility-observatory-jp.briny-fern-5873.chatgpt.site/) | [Read the benchmark](docs/native-pipeline-results.md) | [Inspect the CUDA kernel](src/mobility/backends/kernels/fused_trip_features.cu)
+[Explore the live dashboard](https://jasonmiperez.github.io/nyc-mobility-observatory/) | [Read the benchmark](docs/native-pipeline-results.md) | [Inspect the CUDA kernel](src/mobility/backends/kernels/fused_trip_features.cu)
 
 How much time can a GPU save when a workload includes reading trip files,
 preparing data, fitting models, and saving results?
