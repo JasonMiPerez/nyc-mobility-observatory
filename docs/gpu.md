@@ -218,12 +218,12 @@ bounded input/output files are removed after validation.
 
 Full raw-source pipeline timings remain in pipeline stage logs and include
 correctness checks. They are not interchangeable with these repeated isolated
-experiments. Graph algorithms are optional and have no invented benchmark row.
+experiments. Graph algorithms are optional and are not timed in these stage benchmarks.
 
 The first accepted server experiment (`features-018231779281`) contains 182
 passed measured trials: two data sizes (100,000 and 1,000,000 real canonical
 rows), seven repeats per applicable operation, a 200,000-row training sample,
 and prediction for 995,597 eligible rows. Its tables and exact environment are
 under `artifacts/server-benchmarks-final/`. An earlier experiment with a failed
-cuML center-assignment check remains archived separately; it was not silently
-replaced with invented measurements.
+cuML center-assignment check remains archived separately and is excluded from
+these results.

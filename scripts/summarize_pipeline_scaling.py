@@ -322,9 +322,9 @@ def markdown(report):
         metrics = candidate["metrics"]
         lines += [
             "",
-            f"Publication candidate: `{candidate['trial_id']}`, selected by the first measured six-month GPU repetition rule, independently of runtime. It processed {metrics['source_rows']:,} source rows and {metrics['cluster_eligible_rows']:,} clustering-eligible trips. The local JSON retains its artifact location; no host paths are published here.",
+            f"Selected run: `{candidate['trial_id']}`, selected by the first measured six-month GPU repetition rule, independently of runtime. It processed {metrics['source_rows']:,} source rows and {metrics['cluster_eligible_rows']:,} clustering-eligible trips.",
             "",
-            f"Candidate graph: {metrics['graph_communities']} communities, {metrics['graph_isolates']} isolates; maximum PageRank absolute error versus CPU: {metrics['pagerank_max_abs_error']}. Duration model: {metrics['duration_status']}; calibration: {metrics['duration_calibration_status']}; selected threshold: {metrics['duration_threshold']}; test alert hours/incidents: {metrics['duration_test_alert_bins']}/{metrics['duration_test_incidents']}.",
+            f"Graph: {metrics['graph_communities']} communities, {metrics['graph_isolates']} isolates; maximum PageRank absolute error versus CPU: {metrics['pagerank_max_abs_error']}. Duration model: {metrics['duration_status']}; calibration: {metrics['duration_calibration_status']}; selected threshold: {metrics['duration_threshold']}; test alert hours/incidents: {metrics['duration_test_alert_bins']}/{metrics['duration_test_incidents']}.",
         ]
     return "\n".join(lines) + "\n"
 

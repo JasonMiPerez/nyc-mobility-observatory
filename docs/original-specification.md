@@ -2,9 +2,11 @@
 
 ## Comprehensive system specification and implementation blueprint
 
-**Prepared for:** Jason Perez and the senior project team  
+**Project:** NYC Mobility Observatory
+
 **Specification date:** October 30, 2026  
-**Status:** Proposed design; software, trained models, deployment, and measured speedups have not yet been produced.  
+**Status:** Historical design proposal. The implementation and measurements are now documented in the [README](../README.md) and [release results](release-results.md); the proposed targets below are not measured results.
+
 **Planning assumption:** A small undergraduate team working over two semesters with access to one NVIDIA GPU server. Adjust the schedule to the actual academic calendar and team size.  
 **Primary deliverable:** A reproducible analytics system, an interactive dashboard, and a defensible CPU/GPU experimental evaluation.
 

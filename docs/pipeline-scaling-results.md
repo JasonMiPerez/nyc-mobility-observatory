@@ -52,6 +52,6 @@ Memory values are sampled maxima across measured repetitions, not exact high-wat
 
 GPU runs include the CPU graph reference as validation work. In CPU runs, this is the graph computation itself, not additional overhead. Short chronological prefixes lack later calibration/test data. 3 repetitions describe this experiment, not a universal winner or statistical significance.
 
-Publication candidate: `months-6-measured-0-gpu`, selected by the first measured six-month GPU repetition rule, independently of runtime. It processed 20,332,093 source rows and 20,230,079 clustering-eligible trips. The local JSON retains its artifact location; no host paths are published here.
+Selected run: `months-6-measured-0-gpu`, selected by the first measured six-month GPU repetition rule, independently of runtime. It processed 20,332,093 source rows and 20,230,079 clustering-eligible trips.
 
-Candidate graph: 7 communities, 3 isolates; maximum PageRank absolute error versus CPU: 2.42861286636753e-17. Duration model: evaluated; calibration: calibrated_alert_budget; selected threshold: 4.0; test alert hours/incidents: 550/374.
+Graph: 7 communities, 3 isolates; maximum PageRank absolute error versus CPU: 2.42861286636753e-17. Duration model: evaluated; calibration: calibrated_alert_budget; selected threshold: 4.0; test alert hours/incidents: 550/374.

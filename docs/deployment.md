@@ -62,4 +62,4 @@ copy of final experiment evidence.
 
 ## Current public hosting
 
-The reviewed static snapshot is published with GitHub Pages from `site/`. See [the Pages deployment and snapshot provenance](github-pages.md).
+The static snapshot is published with GitHub Pages from `site/`. See [the Pages deployment and snapshot provenance](github-pages.md).

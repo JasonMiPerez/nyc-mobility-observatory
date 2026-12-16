@@ -30,9 +30,12 @@ range or select a taxi zone. Recorded pickups describe trips that took place;
 they do not measure unmet demand. Statistical alerts require review before
 assigning an explanation.
 
-## Contributions
+## My contribution and collaborators
 
-- **Jason Perez:** CPU and GPU data pipelines, benchmark comparisons, and validation.
+I built the CPU and GPU data pipelines, benchmark comparisons, and validation.
+
+Frontend contributions:
+
 - **Airi Weng:** original standalone app and pitch designs in [airipitch_frontend](airipitch_frontend/).
 - **Pablo Lara:** revised standalone app and pitch pages in [pablopitch_frontend](pablopitch_frontend/), integrated in [pull request #1](https://github.com/JasonMiPerez/nyc-mobility-observatory/pull/1).
 
@@ -65,10 +68,11 @@ dashboard snapshot; existing real snapshots remain available and can be selected
 with `mobility dashboard --snapshot PATH`.
 
 The repository includes the application, CUDA sources, tests, configuration,
-environment records, and project documentation. Raw trip data, generated analysis
-artifacts, installed environments, and generated website bundles are excluded
-from Git. A fresh checkout needs the demo above or a real-data pipeline run
-before serving a local dashboard.
+environment records, project documentation, and the static GitHub Pages export
+in `site/`. Raw trip data, intermediate analysis artifacts, and installed
+environments are excluded from Git. A fresh checkout needs the demo above or a
+real-data pipeline run before serving the full Python dashboard. The checked-in
+static site can be previewed directly using the [Pages instructions](docs/github-pages.md).
 
 To run the tests:
 

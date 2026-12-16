@@ -1,9 +1,12 @@
 # Three recorded-activity alerts
 
-**These are assistant-prepared case studies pending user review.** They describe
-real aggregate results; they are not verified incident labels or an estimate of
+These exploratory case studies describe real aggregate results. They are not
+verified incident labels or an estimate of
 real-world detection accuracy. The original model metadata remains
 `manual_review_status: not_performed`, and incident labels remain `unresolved`.
+
+I used AI assistance to draft the case-study text from the saved results. The
+tables can be reproduced with the extraction command at the end of this document.
 
 The source is run `20261030T141931-b2c5ac43`, model
 `seasonal-722214e486ccfee6`, built from 20,332,093 yellow taxi records for
@@ -57,7 +60,7 @@ Lincoln Center on June 16, with the broadcast from 8–11 p.m. Eastern.
 [Official Tony Awards announcement](https://www.tonyawards.com/press/academy-award-winner-and-tony-award-nominee-ariana-debose-returns-to-host-the-77th-annual-tony-awards/).
 
 An event-related pickup increase is therefore a hypothesis worth reviewing.
-This review has not geocoded the venue against taxi-zone boundaries, identified
+I have not geocoded the venue against taxi-zone boundaries, identified
 any passenger as an attendee, or established why trips occurred. The temporal
 coincidence and Lincoln Center location provide context, not a causal finding.
 

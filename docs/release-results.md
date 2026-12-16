@@ -244,7 +244,7 @@ The four sanitizer checks and Nsight Systems trace succeeded independently.
 
 Synthetic anomaly metrics are not real-world precision or recall; the tested
 perturbations also reveal missed small/sparse changes under the absolute-count
-threshold. Three assistant-prepared case studies are available for review,
+threshold. Three exploratory case studies illustrate the recorded alerts,
 but human review and causal corroboration have not been completed. Incident
 labels remain unresolved. Full-year scaling, feature/scale-floor ablations,
 ride-hailing, weather, and distributed execution remain

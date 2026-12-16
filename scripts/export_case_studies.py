@@ -83,7 +83,7 @@ def export_cases(run: Path, output: Path):
                 "baseline_total": float(selected.baseline.sum()),
                 "total_deviation": float(selected.deviation.sum()),
                 "minimum_history": int(selected.history_count.min()),
-                "review_status": "assistant_prepared_pending_user_review",
+                "review_status": "not_performed",
                 "artifact_label": incident.label,
             }
         )

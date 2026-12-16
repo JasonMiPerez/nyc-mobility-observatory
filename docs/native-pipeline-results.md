@@ -53,6 +53,6 @@ Memory values are sampled maxima across measured repetitions, not exact high-wat
 
 Native GPU trials run all bulk preparation, model and graph stages on the GPU; CPU trials block CUDA package imports and hide CUDA devices. Independent CPU reference checks run after the stopwatch. Per-stage backend evidence and module audits are retained in the JSON. Short chronological prefixes lack later calibration/test data. 3 repetitions describe this experiment, not a universal winner or statistical significance.
 
-Publication candidate: `months-6-measured-0-gpu`, selected by the first measured six-month GPU repetition rule, independently of runtime. It processed 20,332,093 source rows and 20,230,079 clustering-eligible trips. The local JSON retains its artifact location; no host paths are published here.
+Selected run: `months-6-measured-0-gpu`, selected by the first measured six-month GPU repetition rule, independently of runtime. It processed 20,332,093 source rows and 20,230,079 clustering-eligible trips.
 
-Candidate graph: 7 communities, 3 isolates; maximum PageRank absolute error versus CPU: 2.42861286636753e-17. Duration model: evaluated; calibration: calibrated_alert_budget; selected threshold: 4.0; test alert hours/incidents: 550/374.
+Graph: 7 communities, 3 isolates; maximum PageRank absolute error versus CPU: 2.42861286636753e-17. Duration model: evaluated; calibration: calibrated_alert_budget; selected threshold: 4.0; test alert hours/incidents: 550/374.
